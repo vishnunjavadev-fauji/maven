@@ -22,7 +22,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo  "the munit embedded server not found in jenkins"
+                echo  "the munit embedded server not found in jenkins happy"
             }
         }
 
