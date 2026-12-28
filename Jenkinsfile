@@ -1,26 +1,35 @@
 pipeline {
 
-  agent any
-  
-  stages {
-    stage('Build') {
-      steps {
-            bat 'mvn -B -U -e -V clean -DskipTests package'
-      }
+    agent any
+
+    tools {
+        maven 'Maven-3.9'
     }
 
-    stage('Test') {
-      steps {
-          echo "Munit test cases excution" 
-      }
-    }
+    stages {
 
-     stage('Deployment') {
-      
-      steps {
-            bat 'mvn -U -V -e -B  -DskipTests deploy -DmuleDeploy'
-      }
+        stage('Check Maven') {
+            steps {
+                bat 'mvn -version'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'mvn -B clean package -DskipTests'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo  "the munit embedded server not found in jenkins"
+            }
+        }
+
+        stage('Deployment') {
+            steps {
+                bat 'mvn -B deploy -DmuleDeploy -DskipTests'
+            }
+        }
     }
-    
-  }
 }
