@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="281ab3e8-dcce-41e7-9311-6a924c8cd513" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="mvn-jenkins-cloudhubFlow" doc:id="83829a70-27a3-452a-a8bc-aa1885c11589" >
+		<http:listener doc:name="Listener" doc:id="a8aac2ec-8cd9-45fa-9108-ef02c390abbe" path="/jenkins" config-ref="HTTP_Listener_config"/>
+		<logger level="INFO" doc:name="Logger" doc:id="95cf32f2-86d6-4b42-84aa-ded39987c808" message="logger started"/>
+		<ee:transform doc:name="Transform Message" doc:id="242721db-686e-4eee-8d8f-3b5138c75dec" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message":"wishing you a very happy new year"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="27a4a766-4cd4-4ef4-8f3f-e0f582efdb25" message="logger ended"/>
+	</flow>
+</mule>
